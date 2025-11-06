@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TikTok Downloader Pro – Documentation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      background: #f8f9fb;
+      color: #1f2933;
+    }
+    header {
+      background: linear-gradient(120deg, #111827, #1f2937);
+      color: #f9fafb;
+      padding: 2.4rem 1.5rem;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 0.5rem;
+      font-size: 2.4rem;
+      letter-spacing: 0.03em;
+    }
+    header p {
+      margin: 0;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3rem;
+      background: #ffffff;
+      box-shadow: 0 24px 40px rgba(15, 23, 42, 0.08);
+    }
+    section + section {
+      margin-top: 2.8rem;
+    }
+    h2 {
+      border-left: 4px solid #2563eb;
+      padding-left: 0.65rem;
+      font-size: 1.6rem;
+      margin-bottom: 0.8rem;
+      color: #1e3a8a;
+    }
+    h3 {
+      font-size: 1.2rem;
+      margin-top: 1.6rem;
+      color: #1f2937;
+    }
+    ul {
+      padding-left: 1.4rem;
+    }
+    li + li {
+      margin-top: 0.35rem;
+    }
+    code {
+      background: rgba(37, 99, 235, 0.08);
+      color: #1e40af;
+      border-radius: 4px;
+      padding: 0.1rem 0.35rem;
+      font-family: Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.95em;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow: auto;
+      font-size: 0.95rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.98rem;
+    }
+    th, td {
+      border: 1px solid #dbe1ef;
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+    }
+    th {
+      background: #f3f4f6;
+      color: #1f2937;
+    }
+    .tag {
+      display: inline-block;
+      background: #2563eb;
+      color: white;
+      border-radius: 999px;
+      padding: 0.1rem 0.7rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .callout {
+      border-left: 4px solid #16a34a;
+      background: rgba(22, 163, 74, 0.1);
+      padding: 1rem 1.1rem;
+      border-radius: 6px;
+      margin: 1.4rem 0;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: #6b7280;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 720px) {
+      header h1 { font-size: 1.9rem; }
+      main { margin: 0 0.5rem; padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="tag">TikTok Downloader Pro</span>
+    <h1>User Guide & Quick Start</h1>
+    <p>Everything you need to install, configure, and integrate the desktop downloader into your workflow.</p>
+  </header>
+  <main>
+    <section id="overview">
+      <h2>1. Overview</h2>
+      <p>
+        TikTok Downloader Pro is a Windows desktop utility that lets you search TikTok for
+        creators or keywords, queue public video links, and download the MP4 assets directly to your
+        machine. The application is built with WinForms (.NET 8) and integrates with the
+        <a href="https://www.tikwm.com/" target="_blank" rel="noopener noreferrer">TikWM API</a>
+        for resilient download links.
+      </p>
+      <ul>
+        <li><strong>Search Automation</strong> – fetch video URLs by keyword or paste manual links.</li>
+        <li><strong>Batch Downloads</strong> – queue dozens of TikTok videos and save them to a folder of your choice.</li>
+        <li><strong>Progress Tracking</strong> – live success/fail counters, real-time status grid, and detailed logs.</li>
+        <li><strong>Light &amp; Dark Modes</strong> – switch themes instantly to match your environment.</li>
+      </ul>
+    </section>
+
+    <section id="requirements">
+      <h2>2. Requirements</h2>
+      <table>
+        <thead>
+          <tr><th>Component</th><th>Minimum</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Operating System</td><td>Windows 10 (1903) or later</td><td>64-bit recommended</td></tr>
+          <tr><td>.NET Runtime</td><td>.NET 8.0 Desktop Runtime</td><td>Installer bundle includes runtime check</td></tr>
+          <tr><td>Disk Space</td><td>150 MB</td><td>Additional space required for saved videos</td></tr>
+          <tr><td>Network</td><td>Stable internet connection</td><td>Used to query TikTok/TikWM endpoints</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="install">
+      <h2>3. Installation</h2>
+      <ol>
+        <li><strong>Download</strong> the latest release ZIP or installer from your purchase portal.</li>
+        <li><strong>Extract</strong> the archive to a writeable location (e.g. <code>C:\Apps\TikTokDownloaderPro</code>).</li>
+        <li><strong>Optional:</strong> run <code>dotnet build -c Release</code> if you plan to customise and recompile the source.</li>
+        <li><strong>Launch</strong> <code>TikTokDownloaderPro.exe</code>. Windows SmartScreen may prompt you on first run; choose “More info” &gt; “Run anyway”.</li>
+      </ol>
+      <div class="callout">
+        <strong>Tip:</strong> If the executable icon still shows the legacy Google Maps design, clear the Windows icon cache or run <code>dotnet clean -c Release</code> before rebuilding.
+      </div>
+    </section>
+
+    <section id="quick-start">
+      <h2>4. Quick Start Guide</h2>
+      <h3>Step 1 – Choose Search or Manual Mode</h3>
+      <ul>
+        <li>Enter a keyword or creator handle in <strong>Keyword / Creator</strong>.</li>
+        <li>Set <strong>Max Results</strong> (the number of videos you want to fetch, default 25).</li>
+        <li>Alternatively, paste individual TikTok video URLs via the <strong>Paste</strong> button.</li>
+      </ul>
+      <h3>Step 2 – Define the Save Location</h3>
+      <ul>
+        <li>The <strong>Save To</strong> field defaults to <code>Videos/TikTok</code>.</li>
+        <li>Use <strong>Browse</strong> to point to a different directory with enough free space.</li>
+      </ul>
+      <h3>Step 3 – Fetch Links (optional)</h3>
+      <ul>
+        <li>Click <strong>Fetch Links</strong>. The application queries TikWM search and queues unique TikTok URLs.</li>
+        <li>Watch the log window for success, rate-limit warnings, or CAPTCHA notices.</li>
+      </ul>
+      <h3>Step 4 – Download</h3>
+      <ol>
+        <li>Press <strong>Start</strong>. Each video is resolved via TikWM and downloaded as <code>.mp4</code>.</li>
+        <li>The grid displays per-item status (Pending → Done/Failed).</li>
+        <li>Use <strong>Stop</strong> to gracefully cancel the batch; partial files remain untouched.</li>
+        <li>Click <strong>Reset</strong> to clear history, counters, and logs.</li>
+      </ol>
+      <h3>Step 5 – Review &amp; Toggle Theme</h3>
+      <ul>
+        <li>Success/Fail counters summarise the run. Failed rows include the API message (e.g. “Video unavailable”).</li>
+        <li>Use the <strong>Light/Dark</strong> button beneath the progress bar to switch UI themes instantly.</li>
+      </ul>
+    </section>
+
+    <section id="features">
+      <h2>5. Feature Overview</h2>
+      <h3>Controls &amp; Indicators</h3>
+      <table>
+        <thead><tr><th>Control</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Fetch Links</td><td>Searches TikTok via TikWM and populates the queue with unique video URLs.</td></tr>
+          <tr><td>Paste</td><td>Imports clipboard text (one URL per line). Only valid video links are added.</td></tr>
+          <tr><td>Clear</td><td>Empties the link queue.</td></tr>
+          <tr><td>Log Panel</td><td>Shows timestamped events: fetch totals, API errors, cancellation notices, etc.</td></tr>
+          <tr><td>Status Grid</td><td>Live progress per video: pending, done, failed (with reason), or cancelled.</td></tr>
+          <tr><td>Progress Bar</td><td>Visual indicator for the current batch.</td></tr>
+          <tr><td>Theme Toggle</td><td>Switch between light and dark colour palettes.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="integration">
+      <h2>6. Integration Tips</h2>
+      <p>
+        You can embed TikTok Downloader Pro into an existing ingest pipeline. A common approach is:
+      </p>
+      <ol>
+        <li><strong>Command-line Wrapper:</strong> Launch the EXE with <code>Process.Start</code> from your .NET app. Monitor the log file or grid export.</li>
+        <li><strong>Automated Queue:</strong> Craft a small JSON file with links and use the <strong>Paste</strong> automation (load clipboard programmatically) before calling <strong>Start</strong>.</li>
+        <li><strong>Post-Processing:</strong> Listen to the <code>Downloads</code> folder and trigger transcoding or CMS ingestion once new MP4s appear.</li>
+      </ol>
+      <p>
+        For advanced automation, you can reference the <code>TikTokAutomation.DownloadVideoAsync</code> method directly in a scripted solution; the source code is in <code>TikTokForm.cs</code>.
+      </p>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>7. Troubleshooting</h2>
+      <h3>“No links found”</h3>
+      <ul>
+        <li>Ensure the keyword is generic enough (e.g. “festival moment”).</li>
+        <li>Verify your network connection; TikWM search requires internet access.</li>
+      </ul>
+      <h3>“blob scheme not supported” / tiny MP4 files</h3>
+      <ul>
+        <li>The tool uses TikWM to resolve HLS videos. If the API is rate-limited, re-run later or use manual URLs.</li>
+        <li>Check that <code>tiktokicon.ico</code> and other resources were copied to the output folder (clean &amp; rebuild if needed).</li>
+      </ul>
+      <h3>Executable still shows the old icon</h3>
+      <ol>
+        <li>Run <code>dotnet clean -c Release</code> followed by <code>dotnet build -c Release</code>.</li>
+        <li>Clear Windows icon cache: delete <code>%LocalAppData%\IconCache.db</code> and log off/on.</li>
+        <li>As a quick fix, rename the EXE (e.g. <code>TikTokDownloaderPro-new.exe</code>).</li>
+      </ol>
+    </section>
+
+    <section id="faq">
+      <h2>8. FAQ</h2>
+      <h3>Does the downloader remove watermarks?</h3>
+      <p>Yes. TikWM returns the “play” stream without TikTok’s watermark.</p>
+      <h3>Can I download private videos?</h3>
+      <p>No. The downloader only supports public TikTok posts that TikWM can access.</p>
+      <h3>Does it require login?</h3>
+      <p>No login is needed; TikWM handles signature generation server-side.</p>
+      <h3>Where are the videos saved?</h3>
+      <p>The default path is <code>%USERPROFILE%\Videos\TikTok</code>. Change this via the “Save To” field.</p>
+    </section>
+
+    <section id="support">
+      <h2>9. Support &amp; Customisation</h2>
+      <p>For tailored branding or API integration:</p>
+      <ul>
+        <li>Email: <a href="mailto:support@tiktokdownloaderpro.app">support@tiktokdownloaderpro.app</a></li>
+        <li>Create an issue on the private repository if you have source access.</li>
+        <li>Include:
+          <ul>
+            <li>Windows version</li>
+            <li>.NET runtime version (<code>dotnet --info</code>)</li>
+            <li>Log output excerpt or screenshots</li>
+            <li>Steps to reproduce</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    &copy; <script>document.write(new Date().getFullYear());</script> TikTok Downloader Pro. All rights reserved.
+  </footer>
+</body>
+</html>
